@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>My Habit Tracker</h1>
+        <p class="subtitle">Каждый день — маленький шаг к цели</p>
+      </div>
+      <div class="header-controls">
+        <button id="themeToggle" class="ghost-button" type="button">
+          🌗 Тема
+        </button>
+        <div class="weekly-summary">
+          <span id="weeklyText">Вы выполнили 0% привычек на этой неделе</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="add-habit">
+        <label class="field">
+          <span class="field-label">Название привычки</span>
+          <input
+            id="habitNameInput"
+            type="text"
+            placeholder="Например: Выпить 2 стакана воды"
+          />
+        </label>
+        <div class="field icon-field">
+          <span class="field-label">Иконка (опционально)</span>
+          <div class="icon-input-row">
+            <input
+              id="habitIconInput"
+              type="text"
+              maxlength="2"
+              placeholder="🔥💧📚"
+            />
+          </div>
+          <div class="icon-presets" aria-label="Популярные иконки">
+            <button class="icon-preset" type="button" data-icon="🔥">🔥</button>
+            <button class="icon-preset" type="button" data-icon="💧">💧</button>
+            <button class="icon-preset" type="button" data-icon="📚">📚</button>
+            <button class="icon-preset" type="button" data-icon="🏃‍♂️">🏃‍♂️</button>
+            <button class="icon-preset" type="button" data-icon="🧠">🧠</button>
+            <button class="icon-preset" type="button" data-icon="🌙">🌙</button>
+          </div>
+        </div>
+        <button id="addHabitBtn" class="primary-button" type="button">
+          Добавить привычку
+        </button>
+      </section>
+
+      <section class="overall-progress">
+        <div class="progress-header">
+          <span>Общий прогресс недели</span>
+          <span id="overallProgressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar-fill" id="overallProgressBar"></div>
+        </div>
+      </section>
+
+      <section class="habits-section">
+        <div class="habits-header">
+          <span>Мои привычки</span>
+          <span class="hint">Перетаскивайте карточки, чтобы менять порядок</span>
+        </div>
+        <div id="habitsList" class="habits-list">
+          <!-- Карточки привычек будут добавляться сюда через JS -->
+        </div>
+      </section>
+    </main>
+
+    <template id="habitTemplate">
+      <article class="habit-card" draggable="true">
+        <div class="habit-main">
+          <div class="habit-title">
+            <div class="habit-icon"></div>
+            <div class="habit-name"></div>
+          </div>
+          <button class="delete-button" type="button" aria-label="Удалить привычку">✕</button>
+        </div>
+        <div class="habit-days">
+          <!-- чекбоксы дней будут сгенерированы скриптом -->
+        </div>
+        <div class="habit-progress">
+          <div class="progress-header">
+            <span>Прогресс недели</span>
+            <span class="habit-progress-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill habit-progress-bar"></div>
+          </div>
+        </div>
+      </article>
+    </template>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
